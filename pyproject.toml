@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -m 'not integration and not cdc'"
+markers = [
+    "integration: tests that access public internet sources",
+    "postgres: tests that require a running PostgreSQL service and DATABASE_URL",
+    "cdc: end-to-end tests that require the local Kafka Connect and Debezium stack",
+]

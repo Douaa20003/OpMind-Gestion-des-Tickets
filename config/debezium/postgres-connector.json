@@ -1,0 +1,23 @@
+{
+  "name": "${CDC_CONNECTOR_NAME}",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "${CDC_DB_USER}",
+    "database.password": "${CDC_DB_PASSWORD}",
+    "database.dbname": "${POSTGRES_DB}",
+    "topic.prefix": "${CDC_TOPIC_PREFIX}",
+    "plugin.name": "pgoutput",
+    "slot.name": "${CDC_SLOT_NAME}",
+    "slot.drop.on.stop": "false",
+    "publication.name": "${CDC_PUBLICATION_NAME}",
+    "publication.autocreate.mode": "disabled",
+    "snapshot.mode": "initial",
+    "tombstones.on.delete": "false",
+    "table.include.list": "public\\.(tickets|technicians|technician_skills|skills|assignments|ticket_events|support_teams|data_sources)",
+    "column.exclude.list": "public\\.tickets\\.description,public\\.technicians\\.(name|email)",
+    "decimal.handling.mode": "string"
+  }
+}

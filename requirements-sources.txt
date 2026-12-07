@@ -1,0 +1,4 @@
+# Optional dependency for streaming the pinned file-level Mendeley v3 mirror.
+# Base GitHub and UCI metadata readers use only the Python standard library.
+-r requirements.txt
+datasets==5.2.0

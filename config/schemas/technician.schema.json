@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opsmind.example/schemas/technician.schema.json",
+  "title": "Technician reference snapshot",
+  "description": "Technician profile and optional time-specific availability/workload. Historical dataset fields must not be interpreted as live values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "technician_id", "source_id", "availability_status", "current_workload", "observed_at", "data_origin"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "technician_id": {"type": "string", "format": "uuid"},
+    "source_id": {"type": "string", "format": "uuid"},
+    "source_technician_id": {"type": ["string", "null"]},
+    "display_name": {"type": ["string", "null"], "description": "Prefer a pseudonymous identifier in analytical uses."},
+    "team_id": {"type": ["string", "null"], "format": "uuid"},
+    "availability_status": {"type": ["string", "null"], "enum": ["available", "busy", "unavailable", "unknown", null]},
+    "current_workload": {"type": ["number", "null"], "minimum": 0},
+    "observed_at": {"type": ["string", "null"], "format": "date-time"},
+    "data_origin": {"type": "string", "enum": ["observed", "synthetic"]},
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["skill_id", "proficiency_level"],
+        "properties": {
+          "skill_id": {"type": "string", "format": "uuid"},
+          "proficiency_level": {"type": ["string", "number", "null"]},
+          "source_value": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

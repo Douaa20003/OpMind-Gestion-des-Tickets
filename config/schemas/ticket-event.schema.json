@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opsmind.example/schemas/ticket-event.schema.json",
+  "title": "Ticket source event",
+  "description": "Append-oriented event envelope for source history or CDC. A source row is not automatically a distinct business transition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "source_id", "source_entity", "event_type", "ingestion_timestamp", "payload", "data_origin"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "event_id": {"type": "string", "minLength": 1},
+    "ticket_id": {"type": ["string", "null"], "format": "uuid"},
+    "source_id": {"type": "string", "format": "uuid"},
+    "source_entity": {"type": "string", "minLength": 1},
+    "source_record_key": {"type": ["string", "null"]},
+    "source_version": {"type": "string", "minLength": 1},
+    "event_type": {"type": "string", "minLength": 1},
+    "operation": {"type": ["string", "null"], "enum": ["create", "update", "delete", "snapshot", "unknown", null]},
+    "event_timestamp": {"type": ["string", "null"], "format": "date-time"},
+    "ingestion_timestamp": {"type": "string", "format": "date-time"},
+    "actor_source_id": {"type": ["string", "null"]},
+    "old_value": {"type": ["object", "array", "string", "number", "boolean", "null"]},
+    "new_value": {"type": ["object", "array", "string", "number", "boolean", "null"]},
+    "payload": {"type": "object"},
+    "data_origin": {"type": "string", "enum": ["observed", "synthetic"]},
+    "source_partition": {"type": ["integer", "null"], "minimum": 0},
+    "source_offset": {"type": ["integer", "null"], "minimum": 0}
+  }
+}

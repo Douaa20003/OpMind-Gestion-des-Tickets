@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opsmind.example/schemas/assignment.schema.json",
+  "title": "Ticket assignment cycle or proposal",
+  "description": "One assignment/proposal per cycle. Null assignee is valid for an unassigned ticket or group-only assignment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "assignment_id", "ticket_id", "source_id", "assignment_status", "assigned_at", "compatibility_score", "data_origin"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "assignment_id": {"type": "string", "format": "uuid"},
+    "ticket_id": {"type": "string", "format": "uuid"},
+    "source_id": {"type": "string", "format": "uuid"},
+    "source_assignment_id": {"type": ["string", "null"]},
+    "technician_id": {"type": ["string", "null"], "format": "uuid"},
+    "team_id": {"type": ["string", "null"], "format": "uuid"},
+    "assigned_at": {"type": ["string", "null"], "format": "date-time"},
+    "valid_from": {"type": ["string", "null"], "format": "date-time"},
+    "valid_to": {"type": ["string", "null"], "format": "date-time"},
+    "assignment_status": {"type": ["string", "null"]},
+    "compatibility_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "score_factors": {"type": ["object", "null"]},
+    "decision_actor": {"type": ["string", "null"]},
+    "decision_at": {"type": ["string", "null"], "format": "date-time"},
+    "mapping_version": {"type": ["string", "null"]},
+    "data_origin": {"type": "string", "enum": ["observed", "synthetic"]}
+  }
+}

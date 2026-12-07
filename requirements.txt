@@ -1,0 +1,9 @@
+# Runtime baseline for Python 3.11. Pin direct dependencies for repeatable setup.
+# Big Data engines and optional application stacks are added in their own
+# dependency groups once the version matrix is agreed (see docs/PROJECT_SETUP.md).
+pydantic==2.11.7
+python-dotenv==1.1.1
+psycopg[binary]==3.2.9
+jsonschema==4.25.1
+
+# Development tools are intentionally kept separate from runtime dependencies.

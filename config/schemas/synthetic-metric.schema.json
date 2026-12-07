@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opsmind.example/schemas/synthetic-metric.schema.json",
+  "title": "Synthetic demonstration metric",
+  "description": "Bounded aggregate generated only from synthetic records; it is not an operational monitoring measurement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "metric_id", "source_id", "data_origin", "metric_timestamp", "population_size", "metrics"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "metric_id": {"type": "string", "format": "uuid"},
+    "source_id": {"type": "string", "format": "uuid"},
+    "data_origin": {"type": "string", "const": "synthetic"},
+    "metric_timestamp": {"type": "string", "format": "date-time"},
+    "population_size": {"type": "integer", "minimum": 0},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tickets_incoming", "tickets_open", "tickets_resolved", "avg_resolution_hours", "incidents_by_category"],
+      "properties": {
+        "tickets_incoming": {"type": "integer", "minimum": 0},
+        "tickets_open": {"type": "integer", "minimum": 0},
+        "tickets_resolved": {"type": "integer", "minimum": 0},
+        "avg_resolution_hours": {"type": ["number", "null"], "minimum": 0},
+        "incidents_by_category": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "generator_version": {"type": "string"},
+    "random_seed": {"type": "integer"}
+  }
+}

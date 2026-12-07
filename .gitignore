@@ -1,0 +1,52 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+/secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+venv/
+.venv/
+ENV/
+
+# Données, Lakehouse, journaux, modèles et caches locaux
+/data/raw/**
+/data/bronze/**
+/data/silver/**
+/data/gold/**
+/data/samples/**
+!data/**/.gitkeep
+*.parquet
+*.delta
+*.db
+*.sqlite*
+*.log
+/ml/models/**
+!ml/models/.gitkeep
+/mlruns/
+/artifacts/
+/checkpoints/
+/logs/
+
+# Docker et système
+*.pid
+*.sock
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
